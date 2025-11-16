@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>ฮากิมโกลด์ ซื้อขายเปลี่ยนใหม่</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-deep: #b8901f;
+      --orange: #ff9800;
+      --red: #c62828;
+      --bg: #f2f2f5;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+      --muted: #777777;
+      --border-soft: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      background: #fafafa;
+    }
+
+    .badge-gold {
+      border-color: var(--gold);
+      color: var(--gold-deep);
+    }
+    .badge-orange {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+    .badge-red {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    form {
+      margin-top: 6px;
+    }
+
+    .field-group {
+      margin-bottom: 9px;
+    }
+
+    .field-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #444444;
+    }
+
+    .field-hint {
+      font-size: 0.7rem;
+      color: var(--muted);
+      opacity: 0.95;
+    }
+
+    .row-2 {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row-2 > .field-group {
+      flex: 1 1 160px;
+      margin-bottom: 0;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #fdfdfd;
+      color: var(--text-main);
+      font-size: 0.8rem;
+      outline: none;
+      transition: border 0.16s, box-shadow 0.16s, background 0.16s;
+    }
+
+    input::placeholder {
+      color: #aaaaaa;
+      font-size: 0.78rem;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35);
+      background: #ffffff;
+    }
+
+    select {
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+        linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+      background-position:
+        calc(100% - 15px) 50%,
+        calc(100% - 10px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 3px;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid #e0e0e0;
+      color: var(--muted);
+      background: #fafafa;
+    }
+
+    .section-divider {
+      height: 1px;
+      border: none;
+      margin: 9px 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(212, 175, 55, 0.8),
+        transparent
+      );
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 8px 12px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-image: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #2b1b0f;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-0.5px);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--muted);
+      border: 1px solid #dddddd;
+    }
+
+    .btn-secondary:hover {
+      background: #fafafa;
+    }
+
+    .status {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      text-align: right;
+      color: var(--muted);
+      min-height: 1.1em;
+    }
+
+    .status.success {
+      color: #2e7d32;
+    }
+
+    .status.error {
+      color: #c62828;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 12px 10px 14px;
+      }
+      .title {
+        font-size: 1.1rem;
+      }
+      .subtitle {
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="header">
+        <div class="title">ฮากิมโกลด์ ซื้อขายเปลี่ยนใหม่</div>
+        <div class="subtitle">
+          ฟอร์มบันทึกรายการซื้อ / ขาย / เปลี่ยน / เพิ่ม ยิงตรงเข้า Google Sheets อัตโนมัติ
+        </div>
+        <div class="badge-row">
+          <div class="badge badge-gold">GOLD</div>
+          <div class="badge badge-orange">ORANGE</div>
+          <div class="badge badge-red">RED</div>
+        </div>
+      </div>
+
+      <!-- hidden iframe เพื่อกลบหน้า confirm ของ Google Form -->
+      <iframe
+        name="hidden_iframe"
+        id="hidden_iframe"
+        style="display: none;"
+      ></iframe>
+
+      <form
+        id="hakim-form"
+        
+        
+        
+      >
+        <!-- 0.1 วันที่ (entry.312063107) -->
+        <div class="field-group">
+          <label class="field-label" for="date">
+            0.1 วันที่
+            <span class="field-hint">วันที่ทำรายการ</span>
+          </label>
+          <input
+            id="date"
+            type="date"
+            name="entry.312063107"
+            required
+          />
+        </div>
+
+        <div class="row-2">
+          <!-- 1. ผู้ทำรายการ (entry.37751338) -->
+          <div class="field-group">
+            <label class="field-label" for="operator">
+              1. ผู้ทำรายการ
+            </label>
+            <select id="operator" name="entry.37751338" required>
+              <option value="">-- เลือกผู้ทำรายการ --</option>
+              <option value="กิม">กิม</option>
+              <option value="บู">บู</option>
+              <option value="มี">มี</option>
+              <option value="ซูไรนา">ซูไรนา</option>
+              <option value="ซูไรนี">ซูไรนี</option>
+            </select>
+          </div>
+
+          <!-- 1.1 รายการ (entry.1339477008) -->
+          <div class="field-group">
+            <label class="field-label" for="type">
+              1.1 รายการ
+            </label>
+            <select id="type" name="entry.1339477008" required>
+              <option value="">-- เลือกรายการ --</option>
+              <option value="ซื้อ">ซื้อ</option>
+              <option value="ขาย">ขาย</option>
+              <option value="เปลี่ยน">เปลี่ยน</option>
+              <option value="เพิ่ม">เพิ่ม</option>
+              <option value="ซ่อม/เชื่อม">ซ่อม/เชื่อม</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 2. น้ำหนัก (entry.772413383) -->
+        <div class="field-group">
+          <label class="field-label" for="weight">
+            2. น้ำหนัก
+            <span class="field-hint">เลือกหรือระบุตัวเลขเอง (g)</span>
+          </label>
+          <input
+            id="weight"
+            name="entry.772413383"
+            list="weight-list"
+            placeholder="เช่น 1.9, 3.8, 15.2 หรืออื่นๆ"
+            required
+          />
+          <datalist id="weight-list">
+            <option value="0.1"></option>
+            <option value="0.3"></option>
+            <option value="0.6"></option>
+            <option value="1.0"></option>
+            <option value="1.9"></option>
+            <option value="3.8"></option>
+            <option value="7.6"></option>
+            <option value="11.4"></option>
+            <option value="15.2"></option>
+            <option value="30.4"></option>
+            <option value="45.6"></option>
+          </datalist>
+          <div class="pill-row">
+            <span class="pill">0.1</span>
+            <span class="pill">0.3</span>
+            <span class="pill">0.6</span>
+            <span class="pill">1.0</span>
+            <span class="pill">1.9</span>
+            <span class="pill">3.8</span>
+            <span class="pill">7.6</span>
+            <span class="pill">11.4</span>
+            <span class="pill">15.2</span>
+            <span class="pill">30.4</span>
+            <span class="pill">45.6</span>
+            <span class="pill">อื่นๆ</span>
+          </div>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- 3. รายการซื้อเข้า (entry.1057775269) -->
+        <div class="field-group">
+          <label class="field-label" for="buy-item">
+            3. รายการซื้อเข้า
+            <span class="field-hint">แหวน / คอ / มือ / กำไล ฯลฯ หรือพิมพ์เอง</span>
+          </label>
+          <input
+            id="buy-item"
+            name="entry.1057775269"
+            list="buy-item-list"
+            placeholder="เช่น แหวน, คอ, มือ, กำไล, อื่นๆ"
+          />
+          <datalist id="buy-item-list">
+            <option value="แหวน"></option>
+            <option value="คอ"></option>
+            <option value="มือ"></option>
+            <option value="กำไล"></option>
+            <option value="จี้"></option>
+            <option value="ต่างหู"></option>
+            <option value="ตะขอ"></option>
+            <option value="กรอบพระ"></option>
+            <option value="ทองแท่ง"></option>
+            <option value="เงินแท่ง"></option>
+            <option value="คอเงิน"></option>
+            <option value="มือเงิน"></option>
+            <option value="แหวนเงิน"></option>
+            <option value="เข็มขัดเงิน"></option>
+            <option value="ทองเมกกะ"></option>
+            <option value="คอเมกกะ"></option>
+            <option value="มือเมกกะ"></option>
+            <option value="คอมาเลย์"></option>
+            <option value="มือมาเลย์"></option>
+            <option value="ไม่มี"></option>
+            <option value="อื่นๆ"></option>
+          </datalist>
+        </div>
+
+        <!-- 4. เปลี่ยน (entry.311219359) -->
+        <div class="field-group">
+          <label class="field-label" for="change">
+            4. เปลี่ยน
+            <span class="field-hint">ถ้าไม่มี ให้เว้นว่างได้</span>
+          </label>
+          <input
+            id="change"
+            name="entry.311219359"
+            list="change-list"
+            placeholder="เช่น 1 g, ครึ่งสลึง, 1 บาท หรือ อื่นๆ"
+          />
+          <datalist id="change-list">
+            <option value="1 g"></option>
+            <option value="ครึ่งสลึง"></option>
+            <option value="1 สลึง"></option>
+            <option value="2 สลึง"></option>
+            <option value="1 บาท"></option>
+            <option value="2 บาท"></option>
+            <option value="3 บาท"></option>
+            <option value="อื่นๆ"></option>
+          </datalist>
+        </div>
+
+        <!-- 5. เพิ่ม (entry.1334955516) -->
+        <div class="field-group">
+          <label class="field-label" for="add">
+            5. เพิ่ม
+            <span class="field-hint">
+              1/2 เพิ่ม 1สลึง, 1 สลึง → 2 สลึง, 2 สลึง → 1 บาท ฯลฯ
+            </span>
+          </label>
+          <input
+            id="add"
+            name="entry.1334955516"
+            list="add-list"
+            placeholder="เลือกจากลิสต์ หรือระบุอื่นๆ เพิ่มเติม"
+          />
+          <datalist id="add-list">
+            <option value="1/2 เพิ่ม 1 สลึง"></option>
+            <option value="1 สลึง ---> 2 สลึง"></option>
+            <option value="2 สลึง ---> 1 บาท"></option>
+            <option value="1 บาท ---> 2 บาท"></option>
+            <option value="2 บาท ---> 3บาท"></option>
+            <option value="ไม่มี"></option>
+            <option value="อื่นๆ เพิ่มเติม"></option>
+          </datalist>
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- 6. ลายออก (entry.1561560917) -->
+        <div class="field-group">
+          <label class="field-label" for="pattern-out">
+            6. ลายออก
+            <span class="field-hint">เลือกลาย หรือพิมพ์ชื่อเต็มให้ตรงกับระบบ</span>
+          </label>
+          <input
+            id="pattern-out"
+            name="entry.1561560917"
+            list="pattern-list"
+            placeholder="เช่น มือระย้า/ห้อยกลาง, แหวนแฟนซี ฯลฯ"
+          />
+          <datalist id="pattern-list">
+            <option value="1 มือระย้า/ห้อยกลาง"></option>
+            <option value="2 มือระย้า/ห้อยกลางพิเศษ"></option>
+            <option value="3 มือโปร่ง"></option>
+            <option value="4 มือเส้นตัน"></option>
+            <option value="5 มือเส้นตัน(พิเศษ)"></option>
+            <option value="6 มือแฟนซี(พิเศษ)"></option>
+            <option value="7 มือโปร่งแบน"></option>
+            <option value="8 มือโปร่งแบน(พิเศษ)"></option>
+            <option value="9 มือ2สี"></option>
+            <option value="10 มือเด็กคู่() ข้าง()"></option>
+            <option value="11 มือเด็ก(พิเศษ)"></option>
+            <option value="12 คอเด็ก/*ไม่จี้"></option>
+            <option value="13 คอเด็ก(พิเศษ)ไม่จี้"></option>
+            <option value="14 คอโปร่งแบน/*ไม่จี้*"></option>
+            <option value="15 คอโปร่ง/*ไม่จี้*"></option>
+            <option value="16 คอเส้นตัน/*ไม่จี้*"></option>
+            <option value="17 คอแฟนซี,คอตันพิเศษ,/ไม่จี้"></option>
+            <option value="18 คอ2สี*ไม่จี้*"></option>
+            <option value="19 คอจี้ตัน"></option>
+            <option value="20 คอจี้ระย้า"></option>
+            <option value="21 คอจี้ระย้า(พิเศษ)"></option>
+            <option value="22 คอจี้โปร่ง/แฟนซี,ทั่วไป"></option>
+            <option value="23 คอแฟนซีจี้(พิเศษ)"></option>
+            <option value="24 คอจี้เด็ก"></option>
+            <option value="25 คอจี้เด็ก(พิเศษ)"></option>
+            <option value="26 จี้แฟนซี/ทั่วไป"></option>
+            <option value="27 จี้(พิเศษ)"></option>
+            <option value="28 จี้2 สี"></option>
+            <option value="29 แหวนโปร่ง/ทั่วไป"></option>
+            <option value="30 แหวนแฟนซี"></option>
+            <option value="31 แหวนแฟนซีพิเศษ"></option>
+            <option value="32 แหวน2สี /ลงยา"></option>
+            <option value="33 แหวนลาย(พิเศษ)"></option>
+            <option value="34 แหวนเพชรทุกชนิด"></option>
+            <option value="35 กำไล 90%"></option>
+            <option value="36 กำไลโปร่ง,ทั่วไป"></option>
+            <option value="37 ไม่มี"></option>
+          </datalist>
+        </div>
+
+        <!-- 7. ลายเข้า (entry.992654754) -->
+        <div class="field-group">
+          <label class="field-label" for="pattern-in">
+            7. ลายเข้า
+            <span class="field-hint">ถ้ามีลายใหม่ที่รับเข้า</span>
+          </label>
+          <input
+            id="pattern-in"
+            name="entry.992654754"
+            list="pattern-list"
+            placeholder="เช่น แหวนแฟนซี, คอจี้ระย้า ฯลฯ"
+          />
+        </div>
+
+        <hr class="section-divider" />
+
+        <!-- 9. ราคา (entry.1166010255) -->
+        <div class="field-group">
+          <label class="field-label" for="price">
+            9. ราคา (บาท)
+          </label>
+          <input
+            id="price"
+            type="number"
+            name="entry.1166010255"
+            placeholder="เช่น 30000"
+            min="0"
+            step="0.01"
+            required
+          />
+        </div>
+
+        <!-- 10. ช่องทางชำระเงิน (entry.1825536548) -->
+        <div class="field-group">
+          <label class="field-label" for="pay-method">
+            10. ช่องทางชำระเงิน
+          </label>
+          <select id="pay-method" name="entry.1825536548" required>
+            <option value="">-- เลือกช่องทาง --</option>
+            <option value="เงินสด">เงินสด</option>
+            <option value="เงินโอน">เงินโอน</option>
+            <option value="ตัดยอดออม">ตัดยอดออม</option>
+          </select>
+        </div>
+
+        <!-- ช่องซ่อน: ประเภทเงิน (entry.2692422) ตั้งเป็น "เงินเข้า" -->
+        <input
+          type="hidden"
+          name="entry.2692422"
+          value="เงินเข้า"
+        />
+
+        <div class="btn-row">
+          <button type="button" class="btn-secondary" id="reset-btn">
+            ล้างฟอร์ม
+          </button>
+          <button type="submit" class="btn-primary">
+            บันทึกลงชีต
+          </button>
+        </div>
+
+        <div id="status" class="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // เติมวันที่วันนี้อัตโนมัติ
+    (function () {
+      const dateInput = document.getElementById("date");
+      if (dateInput && !dateInput.value) {
+        const today = new Date();
+        const tzOffset = today.getTimezoneOffset() * 60000;
+        const localISO = new Date(today.getTime() - tzOffset)
+          .toISOString()
+          .slice(0, 10);
+        dateInput.value = localISO;
+      }
+    })();
+
+    const form = document.getElementById("hakim-form");
+    const statusEl = document.getElementById("status");
+    const resetBtn = document.getElementById("reset-btn");
+    const iframe = document.getElementById("hidden_iframe");
+
+    let submitting = false;
+
+    form.addEventListener("submit", function () {
+      submitting = true;
+      statusEl.textContent = "กำลังบันทึกข้อมูล…";
+      statusEl.className = "status";
+    });
+
+    resetBtn.addEventListener("click", function () {
+      form.reset();
+      statusEl.textContent = "";
+      const dateInput = document.getElementById("date");
+      if (dateInput) {
+        const today = new Date();
+        const tzOffset = today.getTimezoneOffset() * 60000;
+        const localISO = new Date(today.getTime() - tzOffset)
+          .toISOString()
+          .slice(0, 10);
+        dateInput.value = localISO;
+      }
+    });
+
+    iframe.addEventListener("load", function () {
+      if (!submitting) return;
+      submitting = false;
+      form.reset();
+
+      const dateInput = document.getElementById("date");
+      if (dateInput) {
+        const today = new Date();
+        const tzOffset = today.getTimezoneOffset() * 60000;
+        const localISO = new Date(today.getTime() - tzOffset)
+          .toISOString()
+          .slice(0, 10);
+        dateInput.value = localISO;
+      }
+
+      statusEl.textContent = "ส่งสำเร็จ ✔ ข้อมูลถูกบันทึกเข้า Google Sheets แล้ว";
+      statusEl.className = "status success";
+
+      setTimeout(() => {
+        statusEl.textContent = "";
+        statusEl.className = "status";
+      }, 5000);
+    });
+  </script>
+
+<script>
+document.getElementById('hakim-form').addEventListener('submit', function() {
+    setTimeout(function(){
+        alert('ส่งสำเร็จแล้ว ❤️');
+    }, 600);
+});
+</script>
+
+<script>
+document.getElementById("hakim-form").addEventListener("submit", async function(e){
+ e.preventDefault();
+ const form = e.target;
+ const data = Object.fromEntries(new FormData(form).entries());
+ let statusEl = document.getElementById("status");
+ if(!statusEl){ 
+    statusEl = document.createElement('div');
+    statusEl.id='status';
+    form.appendChild(statusEl);
+ }
+ statusEl.textContent="กำลังบันทึกข้อมูล…";
+
+ try {
+   const res = await fetch("https://script.google.com/macros/s/AKfycbxj4QpkwY0apFB_AikFAU3bLeEjEcGWMUi9K-n2LgMCos_wVc62UvcjskusnrRLJJKb/exec", {
+     method:"POST",
+     headers:{"Content-Type":"application/json"},
+     body: JSON.stringify(data)
+   });
+   const r = await res.json();
+   if(r.status==="success"){ 
+      statusEl.textContent="✔ บันทึกสำเร็จ";
+      form.reset();
+   } else throw 0;
+ } catch(err){
+   statusEl.textContent="❌ บันทึกล้มเหลว";
+ }
+});
+</script>
+
+</body>
+</html>
